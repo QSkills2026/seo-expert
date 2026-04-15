@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "seo-expert"
+version = "0.1.0"
+description = "Business-agnostic SEO audit tool: fetch web pages, parse HTML, evaluate against universal SEO best practices with optional LLM content review"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+dependencies = [
+    "httpx>=0.27",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+llm = [
+    "langchain-openai>=0.3.0",
+    "langchain-anthropic>=0.3.0",
+]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.24",
+]
+
+[project.urls]
+Homepage = "https://github.com/QSkills2026/seo-expert"
+Repository = "https://github.com/QSkills2026/seo-expert"
+
+[project.scripts]
+seo-expert = "seo_expert.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+
+[tool.setuptools.packages.find]
+include = ["seo_expert*"]
